@@ -3,7 +3,7 @@
 <head>
 <title>Something cool</title>
         <link href='https://fonts.googleapis.com/css?family=Press Start 2P' rel='stylesheet'>
-        <link rel="shortcut icon" type="image/x-icon" href="static/icon.gif" />
+        <link rel="icon" type="image/x-icon" href="www.icelet.com.np/static/icon.gif" />
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <meta property="og:image" content="www.icelet.com.np/static/icon.gif">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -128,6 +128,7 @@ img{
         <ul>Check out some other projects from me:
             <br><br>
             <li><a href="apple-tree/index.htm">The apple tree</a></li>
+            <li><a href="SPACEapps/index.htm"></li>
             <br>
             <li>CS50w:</li>
             <br>
@@ -145,11 +146,15 @@ img{
     $(document).ready(function(){
         $("#heh").dblclick(function(){
             img=["wh.jpg","r1.jpg","r3.jpg","r4.png","cool.jpg"];
-            $(this).fadeOut().queue(function(next){
-                if($(this).attr("src") == "static/mob.jpg")
-                    $(this).attr("src","static/"+img[Math.floor(Math.random()*img.length)]);
+img.forEach((opt) => {
+        const cont = new Image();
+        cont.src = "static/" + opt;
+    });
+            $("#heh").fadeOut().queue(function(next){
+                if($("#heh").attr("src") == "static/mob.jpg")
+                    $("#heh").attr("src","static/"+img[Math.floor(Math.random()*img.length)]);
                 else{
-                    $(this).attr("src","static/mob.jpg");
+                    $("#heh").attr("src","static/mob.jpg");
                 }
                 next();
             }).fadeIn()
